@@ -1,6 +1,6 @@
 # Run Wild Melorane – event site
 
-Event site for **Run Wild Melorane**, an ERP (Elephants, Rhinos & People) initiative at Melorane ERP Game Reserve on **17 April 2027** (admins can change the date under Settings): a 20 km trail run and 11 km run/walk that helps establish a local running community.
+Event site for **Run Wild Melorane**, an ERP (Elephants, Rhinos & People) initiative at Melorane ERP Game Reserve on **17 April 2027** (admins can change the date under Settings): a 22.5 km trail run and 12.5 km run/walk that helps establish a local running community.
 
 It includes registration with capacity pools and a waitlist, RunWild shirt sizes for every entry, a socks add-on, unpaid-reservation expiry, Canvas Lodge requests and deposits (minimum two nights), water point sponsorship, monetary donations towards shoes and kit (R2,500 per runner, bought and handed out by ERP), running-kit requests from community members and Melorane employees, the Community Run Buddy programme, payment confirmation, and a private organiser dashboard with CSV exports and an audit trail.
 
@@ -15,7 +15,7 @@ Community members and Melorane employees enter **free**. Every one of their entr
 | Public pages | Home · Launch event · Race info & FAQ · Get involved (water points, donations, Run Buddy) · My entry · Register. Canvas Lodge is linked from Home and Race info. |
 | Organiser dashboard | `#/organiser` – sign in with an account an admin created (see **Going live** for the first admin) |
 
-**Course and water points.** The route map draws the GPS tracks in `js/route-data.js`, recorded on 28 November 2026. Both courses start and finish at Camp, which is not a water point. The 20 km trail run is a loop: Camp → Tower → Air Strip → Zebra → Lookout Point → back by another road past Zebra → Air Strip → Tower → 4x4 → Camp (22.5 km by GPS). The 11 km run/walk is its own loop: Camp → Tower → Madikwe → 4x4 → Camp (12.6 km by GPS). The six water points are Tower, Air Strip, Zebra, Lookout Point, 4x4 and Madikwe (numbered 1–6 in that order for sponsorships). Internally the distances keep the keys `21k` (20 km) and `5k` (11 km) so existing entries stay valid.
+**Course and water points.** The route map draws the GPS tracks in `js/route-data.js`, recorded on 28 November 2026. Both courses start and finish at Camp, which is not a water point. The 22.5 km trail run is a loop: Camp → Tower → Air Strip → Zebra → Lookout Point → back by another road past Zebra → Air Strip → Tower → 4x4 → Camp (22.5 km by GPS). The 12.5 km run/walk is its own loop: Camp → Tower → Madikwe → 4x4 → Camp (12.6 km by GPS). The six water points are Tower, Air Strip, Zebra, Lookout Point, 4x4 and Madikwe (numbered 1–6 in that order for sponsorships). Internally the distances keep the keys `21k` (22.5 km) and `5k` (12.5 km) so existing entries stay valid.
 
 **Entry confirmation PDF.** After registering, and on **My entry**, participants can download their confirmation as a PDF (as well as print it). In the dashboard, **Participants → View** has *Download confirmation PDF* and, when the entry has an email address, *Email PDF to participant*: it downloads the PDF and opens the organiser's email program with a ready-made message to the participant – attach the PDF and send. The PDF is drawn in the browser with [jsPDF](https://github.com/parallax/jsPDF) (MIT, bundled in `js/vendor/`, loaded only when needed), so nothing is uploaded anywhere.
 
@@ -112,7 +112,7 @@ The event site links back to www.erp.ngo in its footer and follows the ERP Brand
 The organiser dashboard has a live version of this list (**Launch checklist** tab).
 
 - [x] Course for both distances: the GPS tracks recorded on 28 November 2026 are in `js/route-data.js` (both loops start and finish at Camp)
-- [x] Poster (`assets/poster.webp`) updated to say 20 km and 11 km
+- [ ] Poster (`assets/poster.webp`) still says 20 km and 11 km: update it to 22.5 km and 12.5 km
 - [ ] Exact race start time (the site shows "Early start – exact time to be confirmed" until it is set)
 - [ ] Melorane employee entry fee and community member entry fee (no fee is assumed – both show "to be confirmed")
 - [ ] Turn off "accept registrations while a fee is unconfirmed"

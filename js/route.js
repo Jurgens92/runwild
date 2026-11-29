@@ -26,11 +26,11 @@ const H = 440;
 // Keys stay '21k' and '5k' so saved entries keep working; the labels are what visitors see.
 const ROUTES = {
   '21k': {
-    name: '20 km', label: '20 km trail run', tab: 'Trail run', colour: '#131b41', terrain: 'Gravel and jeep tracks through the reserve',
+    name: '22.5 km', label: '22.5 km trail run', tab: 'Trail run', colour: '#131b41', terrain: 'Gravel and jeep tracks through the reserve',
     describe: 'a loop from Camp past Tower, the air strip and Zebra to the Lookout, then back by another road past Zebra, the air strip, Tower and 4x4 to Camp',
   },
   '5k': {
-    name: '11 km', label: '11 km run/walk', tab: 'Run / walk', colour: '#74685b', terrain: 'Gravel and jeep tracks through the reserve',
+    name: '12.5 km', label: '12.5 km run/walk', tab: 'Run / walk', colour: '#74685b', terrain: 'Gravel and jeep tracks through the reserve',
     describe: 'a loop from Camp past Tower to Madikwe, then back past 4x4 to Camp',
   },
 };
