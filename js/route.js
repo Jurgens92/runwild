@@ -1,7 +1,6 @@
 // Route preview: course map, key numbers and an elevation profile, drawn from the GPS track
-// recorded on the reserve (js/route-data.js). The 20 km course is the whole recorded loop; the
-// 11 km course runs from the start to the Lookout and back the same way.
-import { TRACK, LOOKOUT_INDEX, WAYPOINTS } from './route-data.js';
+// recorded on the reserve (js/route-data.js). Each course is its own recorded loop from Camp.
+import { TRACK_21K, TRACK_10K, WAYPOINTS, CAMP } from './route-data.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => 
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,24 +26,25 @@ const H = 440;
 // Keys stay '21k' and '5k' so saved entries keep working; the labels are what visitors see.
 const ROUTES = {
   '21k': {
-    name: '20 km', label: '20 km trail run', tab: 'Trail run', colour: '#131b41', terrain: 'Gravel and jeep tracks through the reserve',
-    describe: 'a loop from the start past Impala and Rhino to the Lookout, back to Rhino, then on past Zebra, the air strip and Eland to Impala and back to the finish',
+    name: '22.5 km', label: '22.5 km trail run', tab: 'Trail run', colour: '#131b41', terrain: 'Gravel and jeep tracks through the reserve',
+    describe: 'a loop from Camp past Tower, the air strip and Zebra to the Lookout, then back by another road past Zebra, the air strip, Tower and 4x4 to Camp',
   },
   '5k': {
-    name: '11 km', label: '11 km run/walk', tab: 'Run / walk', colour: '#74685b', terrain: 'Gravel and jeep tracks, out and back',
-    describe: 'out past Impala and Rhino to the Lookout, then back the same way to the finish',
+    name: '12.5 km', label: '12.5 km run/walk', tab: 'Run / walk', colour: '#74685b', terrain: 'Gravel and jeep tracks through the reserve',
+    describe: 'a loop from Camp past Tower to Madikwe, then back past 4x4 to Camp',
   },
 };
 
 // The water points are at the named waypoints. Each pass is found from the track itself.
 const R_EARTH = 6371008.8;
-const LAT0 = TRACK.reduce((a, p) => a + p[0], 0) / TRACK.length;
+const ALL = [...TRACK_21K, ...TRACK_10K];
+const LAT0 = ALL.reduce((a, p) => a + p[0], 0) / ALL.length;
 // Local flat projection in metres (east, north) – accurate to well under a metre over a few kilometres.
 const proj = ([lat, lng]) => [lng * (Math.PI / 180) * R_EARTH * Math.cos(LAT0 * Math.PI / 180), lat * (Math.PI / 180) * R_EARTH];
 
 function build(key) {
   const R = ROUTES[key];
-  const raw = key === '21k' ? TRACK : [...TRACK.slice(0, LOOKOUT_INDEX + 1), ...TRACK.slice(0, LOOKOUT_INDEX).reverse()];
+  const raw = key === '21k' ? TRACK_21K : TRACK_10K;
   const xy = raw.map(proj);
   const cum = [0];
   for (let i = 1; i < xy.length; i++) cum.push(cum[i - 1] + Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]));
@@ -90,7 +90,7 @@ function fit(routes) {
     r.unitsPerKm = k * 1000;
   }
   const marks = WAYPOINTS.map((w) => ({ ...w, p: toSvg(proj([w.lat, w.lng])) }));
-  return { routes, marks };
+  return { routes, marks, camp: toSvg(proj([CAMP.lat, CAMP.lng])) };
 }
 
 function at(route, km) {
@@ -104,9 +104,9 @@ function at(route, km) {
 const pathOf = (pts) => 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
 
 // Where each waypoint label sits relative to its marker, chosen so labels clear the course.
-const LABEL_POS = { Impala: 'below', Rhino: 'left', 'Lookout Point': 'below', Zebra: 'left', 'Air Strip': 'above', Eland: 'left' };
+const LABEL_POS = { Tower: 'left', 'Air Strip': 'right', Zebra: 'left', 'Lookout Point': 'below', '4x4': 'below', Madikwe: 'above' };
 
-function mapSVG(route, other, marks) {
+function mapSVG(route, other, marks, camp) {
   const kmMarks = [];
   for (let k = 5; k < route.km - 0.5; k += 5) {
     if (route.waterPoints.some((w) => Math.abs(w.km - k) < 0.4)) continue; // the water point label is there already
@@ -131,9 +131,9 @@ function mapSVG(route, other, marks) {
     const mark = on
       ? '<path d="M0 -10 C 4.5 -3.5 6.5 0 6.5 3.5 A 6.5 6.5 0 0 1 -6.5 3.5 C -6.5 0 -4.5 -3.5 0 -10Z" fill="#0066b2" stroke="#fff" stroke-width="1.5"/>'
       : '<circle r="4" fill="#fff" stroke="#b9b2a6" stroke-width="2"/>';
-    return `<g transform="translate(${m.p[0].toFixed(1)} ${m.p[1].toFixed(1)})" class="rt-place${on ? '' : ' off'}"><title>${m.name} water point${on ? ' · ' + kms.join(' and ') : ' (20 km only)'}</title>${mark}<text x="${tx}" y="${ty}" text-anchor="${anchor}">${m.name}</text></g>`;
+    return `<g transform="translate(${m.p[0].toFixed(1)} ${m.p[1].toFixed(1)})" class="rt-place${on ? '' : ' off'}"><title>${m.name} water point${on ? ' · ' + kms.join(' and ') : ` (${other.name} only)`}</title>${mark}<text x="${tx}" y="${ty}" text-anchor="${anchor}">${m.name}</text></g>`;
   }).join('');
-  const start = route.pts[0];
+  const start = camp;
   const scale = route.unitsPerKm;
   return `<svg viewBox="0 0 ${W} ${H}" class="rt-map" role="img" aria-label="Map of the ${route.label} course: ${route.describe}, with water points at ${route.stations.join(', ')}.">
     <rect width="${W}" height="${H}" rx="14" fill="#f1eeea"/>
@@ -141,7 +141,7 @@ function mapSVG(route, other, marks) {
     <path d="${pathOf(route.pts)}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="${pathOf(route.pts)}" fill="none" stroke="${route.colour}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${arrows.join('')}${kmMarks.join('')}${places}
-    <g transform="translate(${start[0].toFixed(1)} ${start[1].toFixed(1)})"><circle r="9" fill="${route.colour}" stroke="#fff" stroke-width="3"/><text x="-14" y="-12" text-anchor="end" class="rt-tag">Start / finish</text></g>
+    <g transform="translate(${start[0].toFixed(1)} ${start[1].toFixed(1)})"><circle r="9" fill="${route.colour}" stroke="#fff" stroke-width="3"/><text x="14" y="-10" text-anchor="start" class="rt-tag">Camp · start / finish</text></g>
     <circle class="rt-dot" r="7" fill="#fff" stroke="${route.colour}" stroke-width="3" cx="${start[0]}" cy="${start[1]}" opacity="0"/>
     <g transform="translate(${W - 34} 34)" class="rt-north"><path d="M0 -14 L6 6 L0 2 L-6 6Z" fill="#74685b"/><text text-anchor="middle" y="20">N</text></g>
     <g transform="translate(24 ${H - 26})"><path d="M0 0 H${scale.toFixed(1)}" stroke="#74685b" stroke-width="2"/><path d="M0 -4 V4 M${scale.toFixed(1)} -4 V4" stroke="#74685b" stroke-width="2"/><text x="${(scale / 2).toFixed(1)}" y="-8" text-anchor="middle" class="rt-scale">1 km</text></g>
@@ -177,7 +177,7 @@ function profileSVG(route, w) {
 }
 
 export function routeExplorer(el, { initial = '21k', event = {} } = {}) {
-  const { routes, marks } = fit({ '21k': build('21k'), '5k': build('5k') });
+  const { routes, marks, camp } = fit({ '21k': build('21k'), '5k': build('5k') });
   const draw = (key) => {
     const r = routes[key];
     const other = routes[key === '21k' ? '5k' : '21k'];
@@ -186,7 +186,7 @@ export function routeExplorer(el, { initial = '21k', event = {} } = {}) {
         ${Object.values(routes).map((x) => `<button role="tab" aria-selected="${x.key === key}" data-k="${x.key}"><strong>${x.name}</strong> <span>${x.tab}</span></button>`).join('')}
       </div>
       <div class="rt-body">
-        <figure class="rt-figure">${mapSVG(r, key === '5k' ? other : null, marks)}</figure>
+        <figure class="rt-figure">${mapSVG(r, other, marks, camp)}</figure>
         <div class="rt-side">
           <dl class="rt-stats">
             <div><dt>Distance (GPS)</dt><dd>${r.km} km</dd></div>
@@ -197,14 +197,14 @@ export function routeExplorer(el, { initial = '21k', event = {} } = {}) {
           ${routeFacts(event)}
           <p class="rt-terrain"><span class="label muted">Terrain</span><br>${r.terrain}</p>
           <p class="rt-terrain"><span class="label muted">Water points</span><br>${r.waterPoints.map((w) => `${w.name} <span class="muted">${w.km} km</span>`).join(' · ')}</p>
-          <p class="rt-legend small muted"><span><i class="sw" style="background:${r.colour}"></i>${r.label}</span>${key === '5k' ? '<span><i class="sw dash"></i>Rest of the 20 km loop</span>' : ''}<span><i class="sw drop"></i>Water point</span></p>
+          <p class="rt-legend small muted"><span><i class="sw" style="background:${r.colour}"></i>${r.label}</span><span><i class="sw dash"></i>${other.label}</span><span><i class="sw drop"></i>Water point</span></p>
         </div>
       </div>
       <div class="rt-chart">
         <div class="rt-chart-head"><span class="label muted">Elevation profile</span><span class="small muted">Hover or tap to explore</span></div>
         <div class="rt-chart-box"><div class="rt-tip" hidden></div></div>
       </div>
-      <p class="small muted rt-note">Course recorded on the reserve with a GPS, so expect your own watch to differ a little. ${key === '21k' ? 'Heights between Zebra and Air Strip are approximate. ' : ''}Arrows show the direction of travel.</p>`;
+      <p class="small muted rt-note">Course recorded on the reserve with a GPS, so expect your own watch to differ a little. Arrows show the direction of travel.</p>`;
     el.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => draw(b.dataset.k)));
     drawChart(el, r);
   };

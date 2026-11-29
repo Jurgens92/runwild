@@ -150,7 +150,7 @@ async function home(el) {
     <div><span class="label">Date</span><strong>${formatDate(ev.date)}</strong></div>
     <div><span class="label">Start</span><strong>${ev.startTime && ev.startTimeConfirmed ? esc(ev.startTime) : 'Early morning'}</strong></div>
     <div><span class="label">Venue</span><strong>Melorane ERP Game Reserve</strong></div>
-    <div><span class="label">Distances</span><strong>20 km · 11 km</strong></div>
+    <div><span class="label">Distances</span><strong>22.5 km · 12.5 km</strong></div>
   </div>
 
   ${s.launch.open ? `<section class="launch-band">
@@ -179,7 +179,7 @@ async function home(el) {
       <div class="section-head center">
         <span class="eyebrow">The route</span>
         <h2>Two ways to run wild</h2>
-        <p class="lead">A 20 km trail loop through the reserve past Impala, Rhino, the Lookout, Zebra, the air strip and Eland – or an 11 km run/walk out to the Lookout and back.</p>
+        <p class="lead">Both courses start and finish at Camp: a 22.5 km trail loop past Tower, the air strip and Zebra to the Lookout and back past 4x4 – or an 12.5 km run/walk loop past Tower, Madikwe and 4x4.</p>
       </div>
       <div class="rt" id="route"></div>
     </div>
@@ -214,7 +214,7 @@ async function home(el) {
       <ol class="timeline">
         <li><span class="t">${esc(ev.pickupTime)}</span><span><strong>Community pickup</strong>${esc(ev.pickupPlace)}</span></li>
         <li><span class="t">Early</span><span><strong>Arrive at the reserve</strong>Everyone else makes their own way there</span></li>
-        <li><span class="t">${ev.startTime && ev.startTimeConfirmed ? esc(ev.startTime) : 'Sunrise'}</span><span><strong>Race start</strong>${ev.startTime && ev.startTimeConfirmed ? '20 km and 11 km' : 'Exact time to be confirmed'}</span></li>
+        <li><span class="t">${ev.startTime && ev.startTimeConfirmed ? esc(ev.startTime) : 'Sunrise'}</span><span><strong>Race start</strong>${ev.startTime && ev.startTimeConfirmed ? '22.5 km and 12.5 km' : 'Exact time to be confirmed'}</span></li>
         <li><span class="t">Finish</span><span><strong>Celebrate together</strong>${ev.routeConfirmed && ev.finishLocation ? esc(ev.finishLocation) : 'Finish location to be confirmed'}</span></li>
       </ol>
     </div>
@@ -393,7 +393,7 @@ async function waterPoints(el, [preselect]) {
   const resp = { tbc: 'To be confirmed', organiser: 'Organiser', sponsor: 'Sponsor' };
   const requestId = uid();
   el.innerHTML = `
-  ${pageHead('Sponsorship', 'Sponsor a water point', 'Six water points – Impala, Rhino, Lookout Point, Zebra, Air Strip and Eland – keep runners going on the trail. Sponsor one in your name or your company’s.', BACK_INVOLVED)}
+  ${pageHead('Sponsorship', 'Sponsor a water point', 'Six water points – Tower, Air Strip, Zebra, Lookout Point, 4x4 and Madikwe – keep runners going on the trail. Sponsor one in your name or your company’s.', BACK_INVOLVED)}
   <section class="section">
     <div class="wrap">
       <div class="grid three">
@@ -612,7 +612,7 @@ async function info(el) {
     ['When can I enter the race?', `${opensText(s)}. Until then race entries are closed. You can already <a href="#/launch">register for the launch event</a> – that is a separate event and does not enter you for the race.`],
     ['What is the launch event?', `${esc(s.launch.description)} It takes place at ${esc(s.launch.venue)} at ${esc(s.launch.time)}${s.launch.timeConfirmed ? '' : ' (provisional)'}; the date is ${s.launch.dateConfirmed && s.launch.date ? formatDate(s.launch.date) : 'still to be confirmed'}. Anyone can <a href="#/launch">register</a>.`],
     ['When and where is the race?', `${formatDay(ev.date)} at ${esc(ev.venue)}. ${startLine(ev)}. Plan to arrive early – the start is early in the morning.`],
-    ['Which distances are there?', '<strong>20 km trail run</strong> or <strong>11 km run/walk</strong>. You choose one when you register. Both distances use the same pool of places for your category.'],
+    ['Which distances are there?', '<strong>22.5 km trail run</strong> or <strong>12.5 km run/walk</strong>. You choose one when you register. Both distances use the same pool of places for your category.'],
     ['Where do we start and finish, and what is the route?', `${ev.routeConfirmed ? `Start: ${esc(ev.startLocation)}. Finish: ${esc(ev.finishLocation)}.<br><br>${withBreaks(ev.routeDescription)}` : 'The start and finish locations and the running route are still being confirmed by the organisers. We will publish them here and on the route map as soon as they are final.'}`],
     ['How many places are there?', `Group employees and other participants share one pool of ${s.pools.combined.limit} places. Community members have ${s.pools.community.limit} places. Melorane employees have unlimited entries and do not use either pool. When a pool is full you can join its waitlist – no payment is taken for a waitlist place.`],
     ['How much is the entry fee?', 'The entry fee depends on your category. It is shown as soon as you choose your category on the registration form, before you give any details. We will not ask for payment for a category whose fee has not been confirmed.'],
@@ -651,7 +651,7 @@ async function info(el) {
           <tr><th>Date</th><td>${formatDay(ev.date)}</td></tr>
           <tr><th>Start</th><td>${ev.startTime && ev.startTimeConfirmed ? esc(ev.startTime) : 'Early start – time to be confirmed'}</td></tr>
           <tr><th>Venue</th><td>${esc(ev.venue)}</td></tr>
-          <tr><th>Distances</th><td>20 km trail · 11 km run/walk</td></tr>
+          <tr><th>Distances</th><td>22.5 km trail · 12.5 km run/walk</td></tr>
           ${routeFacts(ev, 'rows')}
           <tr><th>Community pickup</th><td>${esc(ev.pickupPlace)}, ${esc(ev.pickupTime)}</td></tr>
           <tr><th>Race entries</th><td>${s.registration.open ? 'Open' : s.registration.mode === 'closed' ? 'Not open yet' : 'Open ' + esc(s.registration.opensLabel)}</td></tr>

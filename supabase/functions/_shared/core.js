@@ -31,16 +31,17 @@ export const POOLS = {
   community: { label: 'Community members' },
 };
 
-// The keys '21k' and '5k' are kept so saved entries keep working; the course is now 20 km and 11 km
+// The keys '21k' and '5k' are kept so saved entries keep working; the courses are now 22.5 km and 12.5 km
 // (see js/route.js). DISTANCE_SHORT is for tight spaces such as table columns.
 export const DISTANCES = {
-  '21k': '20 km trail run',
-  '5k': '11 km run/walk',
+  '21k': '22.5 km trail run',
+  '5k': '12.5 km run/walk',
 };
-export const DISTANCE_SHORT = { '21k': '20 km', '5k': '11 km' };
+export const DISTANCE_SHORT = { '21k': '22.5 km', '5k': '12.5 km' };
 
-// The six water points, in the order runners on the 20 km reach them. Sponsorships store the number.
-export const WATER_POINTS = { 1: 'Impala', 2: 'Rhino', 3: 'Lookout Point', 4: 'Zebra', 5: 'Air Strip', 6: 'Eland' };
+// The six water points (Camp, the start and finish, is not one): 1–5 in the order runners on the
+// 22.5 km first reach them, and Madikwe on the 12.5 km. Sponsorships store the number.
+export const WATER_POINTS = { 1: 'Tower', 2: 'Air Strip', 3: 'Zebra', 4: 'Lookout Point', 5: '4x4', 6: 'Madikwe' };
 export const waterPointLabel = (p) => (WATER_POINTS[p] ? WATER_POINTS[p] + ' water point' : 'Water Point ' + p);
 
 export const STATUS_LABELS = {

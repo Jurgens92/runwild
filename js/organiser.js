@@ -241,7 +241,7 @@ const VIEWS = {
       </div>
       ${att.length ? `<h3>Needs attention</h3>${table(['Record', 'Issue', ''], att.map(([k, id, ref, msg]) => `<tr><td class="ref">${esc(ref || '')}</td><td>${esc(msg)}</td><td><button class="btn small plain" data-clear="${k}|${id}">Mark resolved</button></td></tr>`))}` : ''}
       <h3>Participants by category and distance</h3>
-      <div class="table-wrap"><table class="data"><thead><tr><th>Category</th><th class="num">20 km confirmed</th><th class="num">20 km reserved</th><th class="num">11 km confirmed</th><th class="num">11 km reserved</th><th class="num">Waitlisted</th><th class="num">Awaiting verification</th></tr></thead><tbody>${byCat.join('')}</tbody></table></div>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Category</th><th class="num">22.5 km confirmed</th><th class="num">22.5 km reserved</th><th class="num">12.5 km confirmed</th><th class="num">12.5 km reserved</th><th class="num">Waitlisted</th><th class="num">Awaiting verification</th></tr></thead><tbody>${byCat.join('')}</tbody></table></div>
       <h3>Money (tracked separately)</h3>
       <div class="table-wrap"><table class="data"><thead><tr><th>Stream</th><th class="num">Billed</th><th class="num">Received</th><th class="num">Outstanding</th></tr></thead><tbody>${money.join('')}</tbody></table></div>
       <p class="small muted">Billed amounts exclude waitlisted entries and entries whose fee is not yet confirmed.</p>`;
