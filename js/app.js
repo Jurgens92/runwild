@@ -179,7 +179,7 @@ async function home(el) {
       <div class="section-head center">
         <span class="eyebrow">The route</span>
         <h2>Two ways to run wild</h2>
-        <p class="lead">A 20 km trail loop through the reserve past Impala, Rhino, the Lookout, Zebra, the air strip and Eland – or an 11 km run/walk out to the Lookout and back.</p>
+        <p class="lead">Both courses start and finish at Camp: a 20 km trail loop past Tower, the air strip and Zebra to the Lookout and back past 4x4 – or an 11 km run/walk loop past Tower, Madikwe and 4x4.</p>
       </div>
       <div class="rt" id="route"></div>
     </div>
@@ -393,7 +393,7 @@ async function waterPoints(el, [preselect]) {
   const resp = { tbc: 'To be confirmed', organiser: 'Organiser', sponsor: 'Sponsor' };
   const requestId = uid();
   el.innerHTML = `
-  ${pageHead('Sponsorship', 'Sponsor a water point', 'Six water points – Impala, Rhino, Lookout Point, Zebra, Air Strip and Eland – keep runners going on the trail. Sponsor one in your name or your company’s.', BACK_INVOLVED)}
+  ${pageHead('Sponsorship', 'Sponsor a water point', 'Six water points – Tower, Air Strip, Zebra, Lookout Point, 4x4 and Madikwe – keep runners going on the trail. Sponsor one in your name or your company’s.', BACK_INVOLVED)}
   <section class="section">
     <div class="wrap">
       <div class="grid three">

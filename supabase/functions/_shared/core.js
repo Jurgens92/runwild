@@ -39,8 +39,9 @@ export const DISTANCES = {
 };
 export const DISTANCE_SHORT = { '21k': '20 km', '5k': '11 km' };
 
-// The six water points, in the order runners on the 20 km reach them. Sponsorships store the number.
-export const WATER_POINTS = { 1: 'Impala', 2: 'Rhino', 3: 'Lookout Point', 4: 'Zebra', 5: 'Air Strip', 6: 'Eland' };
+// The six water points (Camp, the start and finish, is not one): 1–5 in the order runners on the
+// 20 km first reach them, and Madikwe on the 11 km. Sponsorships store the number.
+export const WATER_POINTS = { 1: 'Tower', 2: 'Air Strip', 3: 'Zebra', 4: 'Lookout Point', 5: '4x4', 6: 'Madikwe' };
 export const waterPointLabel = (p) => (WATER_POINTS[p] ? WATER_POINTS[p] + ' water point' : 'Water Point ' + p);
 
 export const STATUS_LABELS = {
